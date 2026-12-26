@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite*
+data/*.json
+out/
+out-demo/
+*.jsonl
+*.pdf
+*.xlsx
+.env
+*.zip

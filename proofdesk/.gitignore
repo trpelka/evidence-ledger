@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.proofdesk-cache/
+out-demo/
+out/
+unused/
+*.jsonl

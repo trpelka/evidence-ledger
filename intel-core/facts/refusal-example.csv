@@ -1,0 +1,2 @@
+subject,claim,source_name,source_url,retrieved_at,language,reliability,credibility,quote,kind
+Demo single-source claim (expects REFUSAL),The counterparty is subject to sanctions,Single blog post,https://example.org/post,2026-11-16,en,D,4,"an unnamed source said so",press

@@ -1,0 +1,7 @@
+﻿subject,claim,source_name,source_url,retrieved_at,language,reliability,credibility,quote,kind
+EU demand for multilingual content QA,Multilingual content QA is bought by 313 named EU public buyers,TED,https://ted.europa.eu/en/,2026-11-12,en,B,2,"PASS: 233 award(s), 351 open procedure(s), 313 named buyer(s)",award
+EU demand for multilingual content QA,"Median award value for the topic is EUR 300,000",TED,https://ted.europa.eu/en/,2026-11-12,en,B,2,"median_award_eur: 300000.0",award
+EU demand for multilingual content QA,"Buyers re-tender: 75 percent of buyers appear more than once",TED,https://ted.europa.eu/en/,2026-11-12,en,B,2,"buyer_recurrence: 0.75",award
+EU demand for multilingual content QA,"Observed award value is EUR 203.8m across 153 disclosed awards",TED,https://ted.europa.eu/en/,2026-11-12,en,B,3,"observed_value_eur: 203784754.17; value_disclosed: 153",award
+EU demand for multilingual content QA,"Polish below-threshold notices name contractors but disclose no contract values",BZP,https://ezamowienia.gov.pl/,2026-11-12,pl,B,2,"TenderResultNotice: contractor names present, no contract values, Poland only",award
+EU demand for multilingual content QA,"Trade coverage describes growing demand for multilingual content QA",Press,https://news.google.com/,2026-11-12,en,E,5,"context only; never passes the evidence gate",press
