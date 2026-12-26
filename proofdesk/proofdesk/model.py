@@ -11,7 +11,7 @@ def utcnow() -> str:
 
 
 def lead_id_of(value: Any) -> str:
-    """Row IDs may be qualified ('VT-03 / UNGM-325294'); lead ID is the prefix."""
+    """Row IDs may be qualified ('SY-03 / DEMO-03'); lead ID is the prefix."""
     return str(value or "").split("/")[0].strip()
 
 
