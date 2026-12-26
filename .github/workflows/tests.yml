@@ -17,8 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install pytest
-        run: python -m pip install --quiet pytest
+      - name: Install pytest and optional pack dependency
+        run: python -m pip install --quiet pytest openpyxl
       - name: intel-core (92 pytest tests)
         working-directory: intel-core
         run: python -m pytest tests -q
