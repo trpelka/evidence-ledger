@@ -57,7 +57,7 @@ class Market:
 
 
 MARKETS: tuple[Market, ...] = (
-    Market("pl", "Poland", "PL", "KRS 0000882832", LIVE, "VIES", "portal",
+    Market("pl", "Poland", "PL", "KRS 0000000001", LIVE, "VIES", "portal",
            "TED", "PASS",
            "court register + tax authority + VIES: three authorities, so a "
            "Polish check can be published without buying anything"),

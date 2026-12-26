@@ -1,0 +1,246 @@
+{
+  "report": {
+    "client": "Sample Research",
+    "title": "Synthetic Verification Sample",
+    "subtitle": "synthetic fixture · 5 live opportunities + 1 excluded example · Reconfirm each item on the original notice before acting. Not legal advice.",
+    "source_label": "Original notice",
+    "scope": [
+      "Commissioned corporate intelligence/EDD (A), fraud/OSINT (B), supplier/third-party verification (C), political/country/security risk (D), and humanitarian/development risk (E) in Africa, South Asia, South-East Asia, Latin America and the Middle East, accessible to a consultancy directly, through a consortium/JV, or through a framework/subcontracting route."
+    ],
+    "sections": [
+      {
+        "heading": "Route key",
+        "paragraphs": [
+          "A (formal access) = formally open to eligible firms, not a practical-fit verdict · B = consortium/JV · C = framework or subcontract lead on a live tender (no awarded contract is assumed to seek subcontractors) · D = inaccessible/exclude."
+        ]
+      },
+      {
+        "heading": "Coverage & verification",
+        "paragraphs": [
+          "Every shortlisted entry was checked against its original public notice or official notice record. Fields not stated publicly are marked not stated or unverified. No qualifying live political/country risk consultancy lead or South-East Asia lead appeared in this sample; a single-day snapshot is a baseline, not a measure of monitoring performance."
+        ]
+      }
+    ],
+    "footer_note": "Treat as leads, not legal advice. Reconfirm every item on the original notice before acting."
+  },
+  "rows": [
+    {
+      "id": "SY-01",
+      "organisation": "Buyer Alpha",
+      "title": "Third-Party Site-Specific Due Diligence on Land Acquisition (DEMO-01)",
+      "service_line": "A Corporate intelligence / EDD — CORE",
+      "country_region": "South Asia — Sample Country A",
+      "value": "EUR 250,000",
+      "deadline": "2026-12-30 23:30 (GMT+4:30)",
+      "status": "Open RFP",
+      "eligibility": "Portal registration required; no nationality bar stated",
+      "route": "A (formal access)",
+      "prime_contractor": "—",
+      "original_url": "https://example.org/notices/demo-01",
+      "retrieved": "2026-01-01",
+      "relevance": "High — core A",
+      "confidence": "A1 — original notice verified"
+    },
+    {
+      "id": "SY-02",
+      "organisation": "Buyer Beta (Synthetic)",
+      "title": "Continuous digital monitoring and regulatory intelligence online (DEMO-02)",
+      "service_line": "B Fraud / OSINT — ADJACENT",
+      "country_region": "Latin America — Sample Country B",
+      "value": "Not stated in notice",
+      "deadline": "2027-02-01 17:00 (GMT-3, Sample City)",
+      "status": "Open International Competition",
+      "eligibility": "Qualified companies; >=5 yrs digital monitoring experience",
+      "route": "A (formal access)",
+      "prime_contractor": "—",
+      "original_url": "https://example.org/notices/demo-02",
+      "retrieved": "2026-01-01",
+      "relevance": "Adjacent — Medium",
+      "confidence": "A1 — original notice verified"
+    },
+    {
+      "id": "SY-03",
+      "organisation": "Buyer Gamma (Synthetic)",
+      "title": "Third-Party Verification Agent (TPVA) for Ambulance and Medical Equipment Manufacturing and Quality Control",
+      "service_line": "C Supplier / third-party verification — ADJACENT",
+      "country_region": "Middle East — Sample Country C",
+      "value": "Not stated in notice",
+      "deadline": "2027-01-17 23:59 (GMT+2)",
+      "status": "Open RFP",
+      "eligibility": "Portal registration and Buyer Gamma e-tendering; Annex G listed",
+      "route": "B (consortium — Annex G listed)",
+      "prime_contractor": "—",
+      "original_url": "https://example.org/notices/demo-03",
+      "retrieved": "2026-01-01",
+      "relevance": "Adjacent — low practical fit",
+      "confidence": "A1 — original notice verified"
+    },
+    {
+      "id": "SY-04",
+      "organisation": "Buyer Delta (Synthetic)",
+      "title": "Credit Political Risk - Insurer Panel (DEMO-04)",
+      "service_line": "D Political / country / security risk — CORE",
+      "country_region": "United Kingdom (global)",
+      "value": "GBP 40,000,000 estimated, excl. VAT",
+      "deadline": "Engagement closed 15-Nov-2026; tender est. 15-Jan-2027",
+      "status": "Pipeline / preliminary market engagement notice",
+      "eligibility": "Licensed insurers specialising in facultative reinsurance",
+      "route": "A (formal access)",
+      "prime_contractor": "—",
+      "original_url": "https://example.org/notices/demo-04",
+      "retrieved": "2026-01-01",
+      "relevance": "High — core D",
+      "confidence": "A1 — original notice verified"
+    },
+    {
+      "id": "SY-05",
+      "organisation": "Buyer Epsilon (Synthetic)",
+      "title": "Consultancy Services for Third Party Monitor (TPM) (DEMO-05)",
+      "service_line": "E Humanitarian / development risk — CORE",
+      "country_region": "Africa — Sample Country D",
+      "value": "Not stated in notice",
+      "deadline": "2027-01-08 17:00",
+      "status": "Open REoI; CQS selection",
+      "eligibility": "TPM >=10 yrs; >=2 similar assignments; JV statement if applicable",
+      "route": "A (formal access)",
+      "prime_contractor": "—",
+      "original_url": "https://example.org/notices/demo-05",
+      "retrieved": "2026-01-01",
+      "relevance": "High — core E",
+      "confidence": "A1 — original notice verified"
+    },
+    {
+      "id": "SY-06",
+      "organisation": "Buyer Zeta",
+      "title": "Evaluation Services — Framework Agreement(s) (Buyer Zeta_RFP_4098)",
+      "service_line": "E Humanitarian / development risk — ADJACENT",
+      "country_region": "Global",
+      "value": "Not stated in notice",
+      "deadline": "2027-02-11 14:00 CET",
+      "status": "Open RFP — Framework Agreement(s); duration 3 years",
+      "eligibility": "Open globally; Sanctions rules; consortium/subcontract terms unverified",
+      "route": "C (framework / subcontract lead)",
+      "prime_contractor": "None named",
+      "original_url": "https://example.org/notices/demo-06",
+      "retrieved": "2026-01-01",
+      "relevance": "Adjacent — Medium",
+      "confidence": "A1 — original notice verified"
+    }
+  ],
+  "claims": [
+    {
+      "id": "d.SY-01.value",
+      "lead_id": "SY-01",
+      "field": "value",
+      "assertion": "EUR 250,000 contractual value"
+    },
+    {
+      "id": "d.SY-02.scope",
+      "lead_id": "SY-02",
+      "field": "service_line",
+      "assertion": "Provides continuous digital monitoring and regulatory intelligence services"
+    },
+    {
+      "id": "d.SY-03.route",
+      "lead_id": "SY-03",
+      "field": "route",
+      "assertion": "Consortium and joint venture participation is permitted under Annex G"
+    },
+    {
+      "id": "d.SY-03.deadline",
+      "lead_id": "SY-03",
+      "field": "deadline",
+      "assertion": "17-Jan-2027 23:59 (GMT+2)"
+    },
+    {
+      "id": "d.SY-04.route",
+      "lead_id": "SY-04",
+      "field": "route",
+      "assertion": "A (formal access)"
+    },
+    {
+      "id": "d.SY-05.method",
+      "lead_id": "SY-05",
+      "field": "status",
+      "assertion": "Selection method: Consultant Qualification Selection (CQS)"
+    },
+    {
+      "id": "d.SY-06.duration",
+      "lead_id": "SY-06",
+      "field": "status",
+      "assertion": "Framework duration: 3 years"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SY-01",
+      "lead_id": "SY-01",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "Synthetic notice DEMO-01 — Buyer Alpha Sample Country A (verified notice excerpt)",
+      "url": "https://example.org/notices/demo-01",
+      "retrieved": "2026-01-01",
+      "text": "Reference DEMO-01. Consulting Services for Third-Party Site-Specific Due Diligence on Land Acquisition and Use Restrictions. Published 16-Dec-2026. Deadline: 30 Dec 2026 23:30 (GMT+4:30). Portal registration required; Buyer Alpha e-submissions. No nationality restriction stated on notice."
+    },
+    {
+      "id": "SY-02",
+      "lead_id": "SY-02",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "Synthetic notice DEMO-02 - Buyer Beta (verified notice excerpt)",
+      "url": "https://example.org/notices/demo-02",
+      "retrieved": "2026-01-01",
+      "text": "DEMO-02. Hiring a specialized firm to establish sustainable institutional capacity for continuous monitoring of irregular telecommunications products and services online. Published 17-Dec-2026. Deadline: 01 Feb 2027 17:00 (GMT-3, Sample City). Qualified companies; at least 5 years of digital monitoring / online data collection and evidence experience; key team of 1 Project Coordinator, 2 Digital Threat Monitoring Specialists, 1 Junior Operational Support Professional; electronic submission via Buyer Beta portal. No nationality bar stated."
+    },
+    {
+      "id": "SY-03",
+      "lead_id": "SY-03",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "Synthetic notice DEMO-03 - Buyer Gamma (verified notice excerpt)",
+      "url": "https://example.org/notices/demo-03",
+      "retrieved": "2026-01-01",
+      "text": "Reference DEMO-03. Third-Party Verification Agent (TPVA) for Ambulance and Medical Equipment Manufacturing and Quality Control. Published 09-Dec-2026. Portal header: Deadline 17-Jan-2027 23:59 (GMT+2). Notice body: submissions must be received by 17-Jan-2027 23:00 local time. Clarification questions by 06-Jan-2027 14:00 local time. Portal registration plus Buyer Gamma e-tendering required. Annex A Letter of Intent and Annex B Confidentiality Undertaking must be signed and submitted by the deadline. The tender package lists Annex G Joint Venture/Consortium/Association Information. Participation rules are not described on this notice."
+    },
+    {
+      "id": "SY-04",
+      "lead_id": "SY-04",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "FTS DEMO-04 — Buyer Delta (Synthetic) (verified notice excerpt)",
+      "url": "https://example.org/notices/demo-04",
+      "retrieved": "2026-01-01",
+      "text": "Credit Political Risk - Insurer Panel (DEMO-04). Insurance services. GBP 40,000,000 estimated, excl. VAT. Preliminary market engagement notice published 25-Sep-2026; engagement closed 15-Nov-2026; tender notice estimated 15-Jan-2027. Eligibility: Licensed insurers specialising in Facultative reinsurance with credit and political risks focus."
+    },
+    {
+      "id": "SY-05-body",
+      "lead_id": "SY-05",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "WB DEMO-05 — Sample Country D MLF notice body (verified excerpt)",
+      "url": "https://example.org/notices/demo-05",
+      "retrieved": "2026-01-01",
+      "text": "DEMO-05. Consultancy Services for Third Party Monitor (TPM), Sample Regional Project. Published 06-Dec-2026. Deadline: 08 Jan 2027 17:00. Selection method: Consultant Qualification Selection (CQS). International firm consultants; core business as TPM for at least 10 years; at least 2 similar completed assignments in the last 8 years; statement on mode of participation indicating JV/consortium if applicable; ToR at example.org."
+    },
+    {
+      "id": "SY-05-api",
+      "lead_id": "SY-05",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "Synthetic API record for DEMO-05 (verified excerpt)",
+      "url": "https://example.org/api/notices/demo-05",
+      "retrieved": "2026-01-01",
+      "text": "id: DEMO-05. bid_reference_no: DEMO-05. procurement_method_name: Quality And Cost-Based Selection. submission_deadline_date: 2027-01-08. notice_status: Open."
+    },
+    {
+      "id": "SY-06",
+      "lead_id": "SY-06",
+      "kind": "excerpt",
+      "grade": "A1",
+      "label": "Synthetic notice DEMO-06 — Buyer Zeta (verified notice excerpt)",
+      "url": "https://example.org/notices/demo-06",
+      "retrieved": "2026-01-01",
+      "text": "Buyer Zeta_RFP_4098. Evaluation Services — Framework Agreement(s). Published 15-Dec-2026. Deadline: 11 Feb 2027 14:00 CET. Clarification questions by 19-Jan-2027 14:00 CET. Open globally, no geographical restriction; Sanctions and ineligibility restrictions apply; bidder selects areas of expertise, regions and languages. Consortium and subcontracting conditions are in portal tender documents. Contract duration is not stated on this notice."
+    }
+  ]
+}

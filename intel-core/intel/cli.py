@@ -1,8 +1,8 @@
 """Command line for the evidence ledger, the collectors and the assessment renderer.
 
-    python -m intel collect --country PL --id 0000882832 --out out/x.md
+    python -m intel collect --country PL --id 0000000001 --out out/x.md
     python -m intel coverage
-    python -m intel verify --subject "GROY TRANSLATIONS ..."
+    python -m intel verify --subject "SAMPLE TRANSLATIONS ..."
     python -m intel diff --subject "..." --out out/changes.md
     python -m intel assess --subject "..." --lang pl --out out/x.md --html out/x.html
     python -m intel import --file facts/localization.csv

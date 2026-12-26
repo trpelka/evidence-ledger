@@ -87,8 +87,7 @@ def verify_pack(out_dir: Path, ledger_path: Path) -> list[str]:
     result = ledger.read_last(ledger_path)
     problems = pack.lint((out_dir / "REPORT.html").read_text(encoding="utf-8"))
     from openpyxl import load_workbook
-    wb = load_workbook(out_dir / "opportunities.xlsx" if (out_dir / "opportunities.xlsx").exists()
-                       else out_dir / "veritrace_opportunities.xlsx", read_only=True)
+    wb = load_workbook(out_dir / "opportunities.xlsx", read_only=True)
     ws = wb.active
     cells = "\n".join(str(c.value or "") for row in ws.iter_rows() for c in row)
     problems += pack.lint(cells)

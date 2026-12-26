@@ -44,8 +44,8 @@ VIES_COUNTRIES = frozenset({
     "SE", "SI", "SK", "XI",
 })
 
-# Legal-form tokens carry no identity: "Groy Translations Sp. z o.o." and
-# "Groy Translations" are the same name in two spellings. Both the abbreviated
+# Legal-form tokens carry no identity: "Sample Translations Sp. z o.o." and
+# "Sample Translations" are the same name in two spellings. Both the abbreviated
 # and the spelled-out form of each form must be here, because registers and VIES
 # disagree about which one to publish.
 LEGAL_TOKENS = frozenset({
@@ -79,7 +79,7 @@ def same_name(left: str, right: str) -> bool:
 
     Deliberately strict: the first distinctive token must agree and the shorter
     name must be contained in the longer one with at most two extra tokens. A
-    looser rule would let "Groy Translations" absorb someone else's award, and a
+    looser rule would let "Sample Translations" absorb someone else's award, and a
     one-token core only matches a one-token core.
     """
     a, b = name_tokens(left), name_tokens(right)
@@ -148,7 +148,7 @@ def exact_name(left: str, right: str) -> bool:
     """The same distinctive tokens, with no extra word on either side.
 
     Used only to corroborate identity from an award. Attributing an award allows a
-    one- or two-token suffix ("Groy Translations" -> "Groy Translations Sp. z
+    one- or two-token suffix ("Sample Translations" -> "Sample Translations Sp. z
     o.o."), but saying "this register entry and this award are the same legal
     person" requires the names to reduce to the same tokens, so a subsidiary
     ("Novo Nordisk Denmark A/S") cannot corroborate its parent's identity.
@@ -167,7 +167,7 @@ TECHNICAL_ERRORS = frozenset({
 
 def vies(vat: str, *, subject_name: str = "", client=http.get_json,
          attempts: int = 3) -> list[Hit]:
-    """VAT number as country code + digits, e.g. PL9542823240.
+    """VAT number as country code + digits, e.g. PL0000000001.
 
     When the member state also returns the trader's registered name, that is an
     independent confirmation of identity - or, if the names share nothing, a

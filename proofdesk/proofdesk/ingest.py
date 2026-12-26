@@ -173,7 +173,7 @@ def single_source(path: Path, lead_id: str, source_id: str, grade: str,
 
 
 def seed_from_csv(path: Path, client: str = "Research", title: str = "") -> dict[str, Any]:
-    """Turn any candidate CSV (e.g. veritrace_pilot.py collect output) into a bundle skeleton.
+    """Turn any candidate CSV (e.g. any candidate CSV) into a bundle skeleton.
 
     No source text is present, so every lead grades A3/HOLD until verified text is supplied.
     """

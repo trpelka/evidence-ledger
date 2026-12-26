@@ -2,7 +2,7 @@
 
 `collect()` is the only entry point the rest of the program needs:
 
-    result = collect("PL", "0000882832")          # KRS + VAT + VIES + TED
+    result = collect("PL", "0000000001")          # KRS + VAT + VIES + TED
     facts  = to_facts(result)                     # ready for the ledger
 
 Each adapter reports what it saw and how well it is graded. None of them decides

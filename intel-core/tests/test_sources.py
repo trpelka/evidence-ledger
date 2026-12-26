@@ -34,10 +34,10 @@ from intel.sources.eu import name_tokens, same_name, unrelated_names, vies
 
 # --------------------------------------------------------------------- Poland
 
-KRS_GROY = {
+KRS_SAMPLE = {
     "odpis": {
         "naglowekA": {
-            "numerKRS": "0000882832",
+            "numerKRS": "0000000001",
             "dataRejestracjiWKRS": "09.02.2021",
             "stanZDnia": "10.07.2026",
             "dataOstatniegoWpisu": "10.07.2026",
@@ -45,9 +45,9 @@ KRS_GROY = {
         "dane": {
             "dzial1": {
                 "danePodmiotu": {
-                    "nazwa": "GROY TRANSLATIONS SP. Z O.O.",
+                    "nazwa": "SAMPLE TRANSLATIONS SP. Z O.O.",
                     "formaPrawna": "SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
-                    "identyfikatory": {"regon": "38812797800000", "nip": "9542823240"},
+                    "identyfikatory": {"regon": "00000000001", "nip": "0000000001"},
                 },
                 "siedzibaIAdres": {"adres": {
                     "ulica": "UL. 1 MAJA", "nrDomu": "9", "miejscowosc": "KATOWICE",
@@ -80,10 +80,10 @@ KRS_GROY = {
     }
 }
 
-VAT_GROY = {"result": {
+VAT_SAMPLE = {"result": {
     "subject": {
-        "name": "GROY TRANSLATIONS SP. Z O.O.",
-        "nip": "9542823240",
+        "name": "SAMPLE TRANSLATIONS SP. Z O.O.",
+        "nip": "0000000001",
         "statusVat": "Czynny",
         "registrationLegalDate": "2022-02-01",
         "accountNumbers": [{"currency": "PLN"}, {"currency": "PLN"}, {"currency": "PLN"}],
@@ -91,18 +91,18 @@ VAT_GROY = {"result": {
     "requestDateTime": "2026-11-16T15:00:00",
 }}
 
-VIES_GROY = {
+VIES_SAMPLE = {
     "isValid": True, "requestDate": "2026-11-16T15:28:15.889Z",
-    "vatNumber": "9542823240", "countryCode": "PL",
-    "name": "GROY TRANSLATIONS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+    "vatNumber": "0000000001", "countryCode": "PL",
+    "name": "SAMPLE TRANSLATIONS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
     "address": "1 MAJA 9\n40-224 KATOWICE",
 }
 
-TED_GROY = {"notices": [
+TED_SAMPLE = {"notices": [
     {
         "publication-number": "570998-2025",
         "notice-type": "can-standard",
-        "winner-name": {"pol": ["Groy Translations Sp. z o. o."]},
+        "winner-name": {"pol": ["Sample Translations Sp. z o. o."]},
         "winner-country": ["POL"],
         "buyer-name": {"pol": ["35 WOJSKOWY ODDZIAŁ GOSPODARCZY"]},
         "notice-title": {"eng": "Poland – Translation services"},
@@ -113,7 +113,7 @@ TED_GROY = {"notices": [
     },
     {
         "publication-number": "111111-2025",
-        "winner-name": {"eng": ["Groy Translations Kft."]},
+        "winner-name": {"eng": ["Sample Translations Kft."]},
         "winner-country": ["HUN"],
         "buyer-name": {"eng": ["Some Hungarian buyer"]},
         "total-value": 900000,
@@ -133,9 +133,9 @@ TED_GROY = {"notices": [
 
 
 def test_poland_reads_the_court_register():
-    name, nip, hits = poland.parse_krs("0000882832", KRS_GROY)
-    assert name == "GROY TRANSLATIONS SP. Z O.O."
-    assert nip == "9542823240"
+    name, nip, hits = poland.parse_krs("0000000001", KRS_SAMPLE)
+    assert name == "SAMPLE TRANSLATIONS SP. Z O.O."
+    assert nip == "0000000001"
     claims = {h.claim for h in hits}
     assert CLAIM_EXISTS in claims and CLAIM_CAPITAL in claims
     exists = next(h for h in hits if h.claim == CLAIM_EXISTS)
@@ -147,21 +147,21 @@ def test_poland_reads_the_court_register():
 
 
 def test_poland_does_not_invent_no_insolvency_from_an_empty_section():
-    _, _, hits = poland.parse_krs("0000882832", KRS_GROY)
+    _, _, hits = poland.parse_krs("0000000001", KRS_SAMPLE)
     assert CLAIM_INSOLVENCY not in {h.claim for h in hits}
 
 
 def test_poland_insolvency_section_is_adverse_evidence():
-    raw = {"odpis": {**KRS_GROY["odpis"], "dane": {
-        **KRS_GROY["odpis"]["dane"],
+    raw = {"odpis": {**KRS_SAMPLE["odpis"], "dane": {
+        **KRS_SAMPLE["odpis"]["dane"],
         "dzial4": {"informacjaOStatusiePostepowania": "UPADŁOŚĆ"}}}}
-    _, _, hits = poland.parse_krs("0000882832", raw)
+    _, _, hits = poland.parse_krs("0000000001", raw)
     insolvent = [h for h in hits if h.claim == CLAIM_INSOLVENCY]
     assert insolvent and insolvent[0].kind == "adverse"
 
 
 def test_poland_vat_active_records_accounts():
-    hits = poland.parse_vat(VAT_GROY, "9542823240")
+    hits = poland.parse_vat(VAT_SAMPLE, "0000000001")
     claims = {h.claim for h in hits}
     assert CLAIM_BANK_ACCOUNTS in claims
     accounts = next(h for h in hits if h.claim == CLAIM_BANK_ACCOUNTS)
@@ -169,16 +169,16 @@ def test_poland_vat_active_records_accounts():
 
 
 def test_poland_whitelist_name_corroborates_identity():
-    hits = poland.parse_vat(VAT_GROY, "9542823240",
-                            subject_name="GROY TRANSLATIONS SP. Z O.O.")
+    hits = poland.parse_vat(VAT_SAMPLE, "0000000001",
+                            subject_name="SAMPLE TRANSLATIONS SP. Z O.O.")
     assert CLAIM_EXISTS in {h.claim for h in hits}
 
 
 def test_poland_whitelist_name_of_another_company_is_adverse():
-    raw = {"result": {"subject": {**VAT_GROY["result"]["subject"],
+    raw = {"result": {"subject": {**VAT_SAMPLE["result"]["subject"],
                                   "name": "ALFA BETA SP. Z O.O."},
                       "requestDateTime": "2026-11-16T10:00:00"}}
-    hits = poland.parse_vat(raw, "9542823240", subject_name="GROY TRANSLATIONS SP. Z O.O.")
+    hits = poland.parse_vat(raw, "0000000001", subject_name="SAMPLE TRANSLATIONS SP. Z O.O.")
     assert any(h.kind == "adverse" for h in hits)
 
 
@@ -192,12 +192,12 @@ def test_poland_vat_not_active_is_an_adverse_fact_not_a_silent_zero():
 def test_poland_collect_reports_a_failed_tax_check_without_failing_the_run():
     def client(url, params=None, **_):
         if "api-krs" in url:
-            return KRS_GROY
+            return KRS_SAMPLE
         raise SourceError("HTTP 503")
 
-    result = poland.collect("0000882832", client=client)
-    assert result.subject == "GROY TRANSLATIONS SP. Z O.O. (KRS 0000882832)"
-    assert result.vat == "PL9542823240"
+    result = poland.collect("0000000001", client=client)
+    assert result.subject == "SAMPLE TRANSLATIONS SP. Z O.O. (KRS 0000000001)"
+    assert result.vat == "PL0000000001"
     assert any("VAT whitelist" in e for e in result.errors)
     assert result.hits
 
@@ -422,33 +422,33 @@ def test_uk_counts_only_officers_who_have_not_resigned():
 # ------------------------------------------------------------------- EU-wide
 
 def test_name_matching_accepts_legal_form_variants():
-    assert same_name("Groy Translations Sp. z o. o.", "GROY TRANSLATIONS")
+    assert same_name("Sample Translations Sp. z o. o.", "SAMPLE TRANSLATIONS")
     assert same_name("ČEZ, a. s.", "CEZ AS")
-    assert not same_name("Groy Translations", "Groy Translation Services")
-    assert not same_name("Groy", "Groy Translations")  # one token is not identity
+    assert not same_name("Sample Translations", "Sample Translation Services")
+    assert not same_name("Sample", "Sample Translations")  # one token is not identity
 
 
 def test_unrelated_names_is_conservative():
-    assert unrelated_names("GROY TRANSLATIONS SP. Z O.O.", "ALFA BETA SP. Z O.O.")
-    assert not unrelated_names("GROY TRANSLATIONS", "GROY TRANS")
-    assert unrelated_names("GROY TRANSLATIONS", "ALFA BETA")
+    assert unrelated_names("SAMPLE TRANSLATIONS SP. Z O.O.", "ALFA BETA SP. Z O.O.")
+    assert not unrelated_names("SAMPLE TRANSLATIONS", "SAMPLE TRANS")
+    assert unrelated_names("SAMPLE TRANSLATIONS", "ALFA BETA")
 
 
 def test_tokens_drop_the_legal_form():
-    assert name_tokens("GROY TRANSLATIONS SP. Z O.O.") == ["groy", "translations"]
+    assert name_tokens("SAMPLE TRANSLATIONS SP. Z O.O.") == ["sample", "translations"]
 
 
 def test_vies_confirms_identity_when_the_name_matches():
-    hits = vies("PL9542823240", subject_name="GROY TRANSLATIONS SP. Z O.O.",
-                client=lambda *a, **k: VIES_GROY)
+    hits = vies("PL0000000001", subject_name="SAMPLE TRANSLATIONS SP. Z O.O.",
+                client=lambda *a, **k: VIES_SAMPLE)
     claims = {h.claim for h in hits}
     assert CLAIM_EXISTS in claims
     assert all(h.kind != "adverse" for h in hits)
 
 
 def test_vies_flags_a_vat_number_registered_to_another_company():
-    other = {**VIES_GROY, "name": "ALFA BETA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"}
-    hits = vies("PL9542823240", subject_name="GROY TRANSLATIONS SP. Z O.O.",
+    other = {**VIES_SAMPLE, "name": "ALFA BETA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ"}
+    hits = vies("PL0000000001", subject_name="SAMPLE TRANSLATIONS SP. Z O.O.",
                 client=lambda *a, **k: other)
     assert any(h.kind == "adverse" for h in hits)
 
@@ -466,7 +466,7 @@ def test_vies_not_confirming_is_a_note_about_the_check_not_the_company():
 
 
 def test_ted_ignores_similar_names_and_other_countries():
-    result = collect("PL", "0000882832", client=_router(), today="2026-11-16")
+    result = collect("PL", "0000000001", client=_router(), today="2026-11-16")
     awards = [h for h in result.hits if h.claim == CLAIM_CONTRACTS]
     assert len(awards) == 1
     assert "570998-2025" in awards[0].quote
@@ -479,26 +479,26 @@ def test_ted_ignores_similar_names_and_other_countries():
 def _router():
     def client(url, payload=None, params=None, **_):
         if "api-krs" in url:
-            return KRS_GROY
+            return KRS_SAMPLE
         if "wl-api" in url:
-            return VAT_GROY
+            return VAT_SAMPLE
         if "vies" in url:
-            return VIES_GROY
+            return VIES_SAMPLE
         if "ted" in url:
-            return TED_GROY
+            return TED_SAMPLE
         raise SourceError(f"unexpected URL in test: {url}")
     return client
 
 
 def test_collect_combines_four_independent_sources():
-    result = collect("PL", "0000882832", client=_router(), today="2026-11-16")
+    result = collect("PL", "0000000001", client=_router(), today="2026-11-16")
     names = {h.source_name for h in result.hits}
     assert {"KRS", "VAT whitelist", "VIES", "TED"} <= names
     assert not result.errors
 
 
 def test_a_polish_company_check_reaches_pass_without_any_paid_source():
-    result = collect("PL", "0000882832", client=_router(), today="2026-11-16")
+    result = collect("PL", "0000000001", client=_router(), today="2026-11-16")
     with Ledger(":memory:") as ledger:
         ledger.add_many(to_facts(result, retrieved_at="2026-11-16"))
         assessment = assess(ledger, result.subject)

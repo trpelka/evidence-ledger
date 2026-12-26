@@ -106,8 +106,8 @@ def test_vies_retries_a_technical_failure_and_records_the_attempts():
     answers = [
         {"isValid": False, "userError": "MS_UNAVAILABLE", "countryCode": "PL"},
         {"isValid": True, "requestDate": "2026-11-16T12:00:00Z",
-         "countryCode": "PL", "vatNumber": "9542823240",
-         "name": "GROY TRANSLATIONS SP. Z O.O."},
+         "countryCode": "PL", "vatNumber": "0000000001",
+         "name": "SAMPLE TRANSLATIONS SP. Z O.O."},
     ]
     calls = []
 
@@ -115,7 +115,7 @@ def test_vies_retries_a_technical_failure_and_records_the_attempts():
         calls.append(1)
         return answers[len(calls) - 1]
 
-    hits = vies("PL9542823240", subject_name="GROY TRANSLATIONS SP. Z O.O.",
+    hits = vies("PL0000000001", subject_name="SAMPLE TRANSLATIONS SP. Z O.O.",
                 client=client)
     assert len(calls) == 2
     assert any(h.claim == CLAIM_EXISTS for h in hits)

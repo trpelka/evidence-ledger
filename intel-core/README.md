@@ -14,12 +14,12 @@ conclusion.
 
 ```bash
 cd intel-core
-py -m intel collect --country PL --id 0000882832 --date 2026-11-16 \
+py -m intel collect --country PL --id 0000000001 --date 2026-11-16 \
     --out out/smoke-pl.md --html out/smoke-pl.html
 ```
 
 ```
-subject  GROY TRANSLATIONS SPĂ“ĹKA Z OGRANICZONÄ„ ODPOWIEDZIALNOĹšCIÄ„ (KRS 0000882832)
+subject  SAMPLE TRANSLATIONS SPĂ“ĹKA Z OGRANICZONÄ„ ODPOWIEDZIALNOĹšCIÄ„ (KRS 0000000001)
 facts    17 from 4 source(s)
             6  KRS
             6  TED
@@ -146,7 +146,7 @@ is how due-diligence reports become misleading.
 | `out/smoke-cz.html` | HOLD | LOW | Czechia live: ARES + VIES, no third authority |
 | `out/smoke-gb.html` | REFUSE | LOW | UK without a key and without an indexed award: no facts, no pretence |
 | `out/smoke-pl-changes.md` | â€” | â€” | Monthly monitoring output: two real collections, no changes |
-| `out/groy.html` | PASS | MEDIUM | hand-built check with a material discrepancy between website and register |
+| `out/sample.html` | PASS | MEDIUM | hand-built check with a material discrepancy between website and register |
 | `out/refusal.md` | REFUSE | â€” | one fact, grade D4, single source: not publishable at any price |
 
 The HOLD document lists exactly what would lift it. That list *is* the next client
@@ -231,7 +231,7 @@ two of them:
 
 ```bash
 py -m intel --db data/samples.db diff \
-    --subject "GROY TRANSLATIONS SPĂ“ĹKA Z OGRANICZONÄ„ ODPOWIEDZIALNOĹšCIÄ„ (KRS 0000882832)" \
+    --subject "SAMPLE TRANSLATIONS SPĂ“ĹKA Z OGRANICZONÄ„ ODPOWIEDZIALNOĹšCIÄ„ (KRS 0000000001)" \
     --since 2026-11-01 --out out/changes.md
 ```
 

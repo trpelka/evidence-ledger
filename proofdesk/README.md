@@ -35,30 +35,30 @@ py -m unittest discover -s tests -q
 }
 ```
 
-`sources[].text` is the ground truth; `sources[].file` (relative path to HTML/JSON/PDF/TXT) and `sources[].url` (with `--fetch`) are also accepted. Row IDs may be qualified (`VT-03 / UNGM-325294`); the lead prefix before `/` links rows, claims and sources.
+`sources[].text` is the ground truth; `sources[].file` (relative path to HTML/JSON/PDF/TXT) and `sources[].url` (with `--fetch`) are also accepted. Row IDs may be qualified (`SY-03 / DEMO-03`); the lead prefix before `/` links rows, claims and sources.
 
 ## Commands
 
 ```powershell
 # Audit + compact brief; --strict exits 2 on any blocking flag or bad claim
-py -m proofdesk audit --bundle examples/veritrace/draft_bundle.json --strict --ledger ledger.jsonl
+py -m proofdesk audit --bundle tests/fixtures/draft_bundle.json --strict --ledger ledger.jsonl
 
 # Token-minimised evidence packet to paste to an LLM (or pipe to a model of choice)
-py -m proofdesk packet --bundle examples/veritrace/final_bundle.json --out EVIDENCE_PACKET.md
+py -m proofdesk packet --bundle tests/fixtures/final_bundle.json --out EVIDENCE_PACKET.md
 
 # Compare last two ledger runs (new / resolved flags, source hash changes, claim verdict changes)
 py -m proofdesk diff --ledger ledger.jsonl
 
 # Client pack: 15-column XLSX + 1-page A4 landscape HTML/PDF + provenance.json
-py -m proofdesk pack --bundle examples/veritrace/final_bundle.json --out out/
+py -m proofdesk pack --bundle tests/fixtures/final_bundle.json --out out/
 
 # Whole agent: audit -> ledger -> packet -> optional LLM on flagged leads -> gate -> pack
-py -m proofdesk agent --bundle examples/veritrace/final_bundle.json --out out/ --ledger ledger.jsonl
+py -m proofdesk agent --bundle tests/fixtures/final_bundle.json --out out/ --ledger ledger.jsonl
 
 # Optional OpenAI-compatible review (only flagged leads are sent)
 py -m proofdesk agent --bundle b.json --out out/ --llm-url https://…/v1/chat/completions --llm-model … --llm-key …
 
-# Seed a bundle from any candidate CSV (e.g. veritrace_pilot.py collect output); all leads stay A3/HOLD
+# Seed a bundle from any candidate CSV; all leads stay A3/HOLD
 py -m proofdesk seed --csv run1.csv --out bundle.json --client "Acme"
 
 # Re-lint an existing pack folder and check client-safe output
@@ -93,11 +93,17 @@ py -m proofdesk lint --file out/REPORT.html
 
 `pack.lint` and `verify` reject internal strings (repo/tool names, script filenames, working files, handover notes, ledger run IDs) and block unresolved high-severity flags on non-excluded rows. Nothing is ever sent by the tool: review and delivery stay human.
 
-## Verified example
+## Synthetic fixtures
 
-`examples/veritrace/` contains two self-contained bundles built from the 24 Dec 2026 VeriTrace verification, with faithfully condensed notice excerpts and real public URLs:
+`tests/fixtures/` holds two fully synthetic, self-contained bundles with
+invented buyers, references and `example.org` URLs. They pin the rule engine
+without including any real client, buyer or notice:
 
-- `draft_bundle.json` — the faulty first draft; `--strict` catches all six second-pass issues plus an invented value and a missed exclusion.
-- `final_bundle.json` — the corrected six-entry set; passes `--strict`, all 6 A1, 0 blocking flags, 4 grounded claims.
+- `draft_bundle.json` — faulty first draft; `--strict` catches the invented
+  value, conflicting deadlines, omitted mandatory annexes, inferred
+  consortium rights, insurance exclusion and method conflict.
+- `final_bundle.json` — corrected six-entry set; passes `--strict` with all
+  six leads at A1, 0 blocking flags and 4 grounded claims.
 
-See `examples/veritrace/README.md` for the exact flag list.
+To check your own data, build a JSON bundle following the input schema above
+(or `py -m proofdesk seed --csv candidates.csv --out bundle.json`).

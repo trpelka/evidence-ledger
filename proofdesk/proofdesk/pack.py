@@ -15,7 +15,7 @@ from .model import AuditResult, PACK_COLUMNS, PACK_KEYS, lead_id_of
 
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 BANNED = [
-    "proofdesk", "veritrace_pilot", "CHECK.md", "SOURCES.md", "verified.json",
+    "proofdesk", "CHECK.md", "SOURCES.md", "verified.json",
     "manual_notices", "run1.csv", "run2.csv", ".audit-cache", "supersede",
     "handover", "github.com/trpelka", "C:\\Users\\", ".py", "scripts/",
     "run-20", "ledger", "evidence_packet",
@@ -223,8 +223,7 @@ def write_pack(meta: dict[str, Any], rows: list[dict[str, Any]], out_dir: Path,
         raise ValueError("Pack blocked:\n  - " + "\n  - ".join(problems))
     out_dir.mkdir(parents=True, exist_ok=True)
     html_path = out_dir / "REPORT.html"
-    xlsx_path = out_dir / "veritrace_opportunities.xlsx" if meta.get("report", {}).get("client", "").lower() == "veritrace" \
-        else out_dir / "opportunities.xlsx"
+    xlsx_path = out_dir / "opportunities.xlsx"
     html_path.write_text(render_html(meta, rows, result), encoding="utf-8")
     export_xlsx(rows, xlsx_path)
     pdf_path = out_dir / "REPORT.pdf"
