@@ -1,3 +1,5 @@
+[![tests](https://github.com/trpelka/evidence-ledger/actions/workflows/tests.yml/badge.svg)](https://github.com/trpelka/evidence-ledger/actions/workflows/tests.yml)
+
 # evidence-ledger
 
 Two complementary, evidence-first tools in one place. Both are stdlib-only on
